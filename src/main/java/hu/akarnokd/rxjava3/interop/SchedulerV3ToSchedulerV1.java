@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 import java.util.concurrent.TimeUnit;
-
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 /**
@@ -36,22 +34,22 @@ final class SchedulerV3ToSchedulerV1 extends rx.Scheduler implements rx.internal
 
     @Override
     public long now() {
-        return source.now(MILLISECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() {
-        source.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void shutdown() {
-        source.shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Worker createWorker() {
-        return new WorkerV3ToWorkerV1(source.createWorker());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static final class WorkerV3ToWorkerV1 extends rx.Scheduler.Worker {
@@ -64,35 +62,32 @@ final class SchedulerV3ToSchedulerV1 extends rx.Scheduler implements rx.internal
 
         @Override
         public rx.Subscription schedule(rx.functions.Action0 action) {
-            final Action0V1ToRunnable runnable = new Action0V1ToRunnable(action);
-            return RxJavaInterop.toV1Subscription(v3Worker.schedule(runnable));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public rx.Subscription schedule(rx.functions.Action0 action, long delayTime, TimeUnit unit) {
-            final Action0V1ToRunnable runnable = new Action0V1ToRunnable(action);
-            return RxJavaInterop.toV1Subscription(v3Worker.schedule(runnable, delayTime, unit));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public rx.Subscription schedulePeriodically(rx.functions.Action0 action, long initialDelay, long period, TimeUnit unit) {
-            final Action0V1ToRunnable runnable = new Action0V1ToRunnable(action);
-            return RxJavaInterop.toV1Subscription(v3Worker.schedulePeriodically(runnable, initialDelay, period, unit));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public long now() {
-            return v3Worker.now(MILLISECONDS);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void unsubscribe() {
-            v3Worker.dispose();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isUnsubscribed() {
-            return v3Worker.isDisposed();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -107,7 +102,7 @@ final class SchedulerV3ToSchedulerV1 extends rx.Scheduler implements rx.internal
 
         @Override
         public void run() {
-            source.call();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

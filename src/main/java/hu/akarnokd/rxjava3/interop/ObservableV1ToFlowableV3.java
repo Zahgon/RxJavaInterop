@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 /**
@@ -31,11 +30,7 @@ final class ObservableV1ToFlowableV3<T> extends io.reactivex.rxjava3.core.Flowab
 
     @Override
     protected void subscribeActual(org.reactivestreams.Subscriber<? super T> s) {
-        ObservableSubscriber<T> parent = new ObservableSubscriber<>(s);
-        ObservableSubscriberSubscription parentSubscription = new ObservableSubscriberSubscription(parent);
-        s.onSubscribe(parentSubscription);
-
-        source.unsafeSubscribe(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static final class ObservableSubscriber<T> extends rx.Subscriber<T> {
@@ -46,46 +41,27 @@ final class ObservableV1ToFlowableV3<T> extends io.reactivex.rxjava3.core.Flowab
 
         ObservableSubscriber(org.reactivestreams.Subscriber<? super T> actual) {
             this.actual = actual;
-            this.request(0L); // suppress starting out with Long.MAX_VALUE
+            // suppress starting out with Long.MAX_VALUE
+            this.request(0L);
         }
 
         @Override
         public void onNext(T t) {
-            if (done) {
-                return;
-            }
-            if (t == null) {
-                unsubscribe();
-                onError(new NullPointerException(
-                    "The upstream 1.x Observable signalled a null value which is not supported in 3.x"));
-            } else {
-                actual.onNext(t);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable e) {
-            if (done) {
-                io.reactivex.rxjava3.plugins.RxJavaPlugins.onError(e);
-                return;
-            }
-            done = true;
-            actual.onError(e);
-            unsubscribe(); // v1 expects an unsubscribe  call when terminated
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onCompleted() {
-            if (done) {
-                return;
-            }
-            done = true;
-            actual.onComplete();
-            unsubscribe(); // v1 expects an unsubscribe  call when terminated
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void requestMore(long n) {
-            request(n);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -99,13 +75,12 @@ final class ObservableV1ToFlowableV3<T> extends io.reactivex.rxjava3.core.Flowab
 
         @Override
         public void request(long n) {
-            parent.requestMore(n);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void cancel() {
-            parent.unsubscribe();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

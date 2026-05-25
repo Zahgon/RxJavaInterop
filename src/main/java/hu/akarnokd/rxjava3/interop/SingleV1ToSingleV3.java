@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 /**
@@ -31,13 +30,10 @@ final class SingleV1ToSingleV3<T> extends io.reactivex.rxjava3.core.Single<T> {
 
     @Override
     protected void subscribeActual(io.reactivex.rxjava3.core.SingleObserver<? super T> observer) {
-        SourceSingleSubscriber<T> parent = new SourceSingleSubscriber<>(observer);
-        observer.onSubscribe(parent);
-        source.subscribe(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static final class SourceSingleSubscriber<T> extends rx.SingleSubscriber<T>
-    implements io.reactivex.rxjava3.disposables.Disposable {
+    static final class SourceSingleSubscriber<T> extends rx.SingleSubscriber<T> implements io.reactivex.rxjava3.disposables.Disposable {
 
         final io.reactivex.rxjava3.core.SingleObserver<? super T> observer;
 
@@ -47,27 +43,22 @@ final class SingleV1ToSingleV3<T> extends io.reactivex.rxjava3.core.Single<T> {
 
         @Override
         public void onSuccess(T value) {
-            if (value == null) {
-                observer.onError(new NullPointerException(
-                        "The upstream 1.x Single signalled a null value which is not supported in 3.x"));
-            } else {
-                observer.onSuccess(value);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable error) {
-            observer.onError(error);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void dispose() {
-            unsubscribe();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isDisposed() {
-            return isUnsubscribed();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

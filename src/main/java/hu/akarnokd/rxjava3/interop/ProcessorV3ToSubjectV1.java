@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 /**
@@ -24,8 +23,7 @@ package hu.akarnokd.rxjava3.interop;
 final class ProcessorV3ToSubjectV1<T> extends rx.subjects.Subject<T, T> {
 
     static <T> rx.subjects.Subject<T, T> createWith(io.reactivex.rxjava3.processors.FlowableProcessor<T> processor) {
-        State<T> state = new State<>(processor);
-        return new ProcessorV3ToSubjectV1<>(state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final State<T> state;
@@ -37,26 +35,25 @@ final class ProcessorV3ToSubjectV1<T> extends rx.subjects.Subject<T, T> {
 
     @Override
     public void onNext(T t) {
-        state.onNext(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Throwable e) {
-        state.onError(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted() {
-        state.onCompleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasObservers() {
-        return state.hasObservers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static final class State<T>
-    implements rx.Observable.OnSubscribe<T> {
+    static final class State<T> implements rx.Observable.OnSubscribe<T> {
 
         final io.reactivex.rxjava3.processors.FlowableProcessor<T> processor;
 
@@ -66,29 +63,23 @@ final class ProcessorV3ToSubjectV1<T> extends rx.subjects.Subject<T, T> {
 
         @Override
         public void call(rx.Subscriber<? super T> t) {
-            hu.akarnokd.rxjava3.interop.FlowableV3ToObservableV1.SourceSubscriber<T> parent =
-                    new hu.akarnokd.rxjava3.interop.FlowableV3ToObservableV1.SourceSubscriber<>(t);
-
-            t.add(parent);
-            t.setProducer(parent);
-
-            processor.subscribe(parent);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void onNext(T t) {
-            processor.onNext(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void onError(Throwable e) {
-            processor.onError(e);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void onCompleted() {
-            processor.onComplete();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         boolean hasObservers() {
-            return processor.hasSubscribers();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

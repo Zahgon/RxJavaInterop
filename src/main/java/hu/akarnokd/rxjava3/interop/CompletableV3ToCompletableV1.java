@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 /**
@@ -29,11 +28,10 @@ final class CompletableV3ToCompletableV1 implements rx.Completable.OnSubscribe {
 
     @Override
     public void call(rx.CompletableSubscriber observer) {
-        source.subscribe(new SourceCompletableSubscriber(observer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static final class SourceCompletableSubscriber
-    implements io.reactivex.rxjava3.core.CompletableObserver, rx.Subscription {
+    static final class SourceCompletableSubscriber implements io.reactivex.rxjava3.core.CompletableObserver, rx.Subscription {
 
         final rx.CompletableSubscriber observer;
 
@@ -45,28 +43,27 @@ final class CompletableV3ToCompletableV1 implements rx.Completable.OnSubscribe {
 
         @Override
         public void onSubscribe(io.reactivex.rxjava3.disposables.Disposable d) {
-            this.d = d;
-            observer.onSubscribe(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onComplete() {
-            observer.onCompleted();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable error) {
-            observer.onError(error);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void unsubscribe() {
-            d.dispose();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isUnsubscribed() {
-            return d.isDisposed();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

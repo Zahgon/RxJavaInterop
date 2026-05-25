@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 /**
@@ -31,14 +30,10 @@ final class ObservableV1ToObservableV3<T> extends io.reactivex.rxjava3.core.Obse
 
     @Override
     protected void subscribeActual(io.reactivex.rxjava3.core.Observer<? super T> s) {
-        ObservableSubscriber<T> parent = new ObservableSubscriber<>(s);
-        s.onSubscribe(parent);
-
-        source.unsafeSubscribe(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static final class ObservableSubscriber<T> extends rx.Subscriber<T>
-    implements io.reactivex.rxjava3.disposables.Disposable {
+    static final class ObservableSubscriber<T> extends rx.Subscriber<T> implements io.reactivex.rxjava3.disposables.Disposable {
 
         final io.reactivex.rxjava3.core.Observer<? super T> actual;
 
@@ -50,47 +45,27 @@ final class ObservableV1ToObservableV3<T> extends io.reactivex.rxjava3.core.Obse
 
         @Override
         public void onNext(T t) {
-            if (done) {
-                return;
-            }
-            if (t == null) {
-                unsubscribe();
-                onError(new NullPointerException(
-                    "The upstream 1.x Observable signalled a null value which is not supported in 3.x"));
-            } else {
-                actual.onNext(t);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable e) {
-            if (done) {
-                io.reactivex.rxjava3.plugins.RxJavaPlugins.onError(e);
-                return;
-            }
-            done = true;
-            actual.onError(e);
-            unsubscribe(); // v1 expects an unsubscribe call when terminated
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onCompleted() {
-            if (done) {
-                return;
-            }
-            done = true;
-            actual.onComplete();
-            unsubscribe(); // v1 expects an unsubscribe call when terminated
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void dispose() {
-            unsubscribe();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isDisposed() {
-            return isUnsubscribed();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

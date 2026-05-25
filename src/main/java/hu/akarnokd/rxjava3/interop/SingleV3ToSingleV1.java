@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 import java.util.concurrent.atomic.AtomicReference;
@@ -33,14 +32,10 @@ final class SingleV3ToSingleV1<T> implements rx.Single.OnSubscribe<T> {
 
     @Override
     public void call(rx.SingleSubscriber<? super T> t) {
-        SourceSingleObserver<T> parent = new SourceSingleObserver<>(t);
-        t.add(parent);
-        source.subscribe(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static final class SourceSingleObserver<T>
-    extends AtomicReference<io.reactivex.rxjava3.disposables.Disposable>
-    implements io.reactivex.rxjava3.core.SingleObserver<T>, rx.Subscription {
+    static final class SourceSingleObserver<T> extends AtomicReference<io.reactivex.rxjava3.disposables.Disposable> implements io.reactivex.rxjava3.core.SingleObserver<T>, rx.Subscription {
 
         private static final long serialVersionUID = 4758098209431016997L;
 
@@ -52,27 +47,27 @@ final class SingleV3ToSingleV1<T> implements rx.Single.OnSubscribe<T> {
 
         @Override
         public void unsubscribe() {
-            DisposableHelper.dispose(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isUnsubscribed() {
-            return DisposableHelper.isDisposed(get());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onSubscribe(io.reactivex.rxjava3.disposables.Disposable d) {
-            DisposableHelper.setOnce(this, d);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onSuccess(T value) {
-            actual.onSuccess(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable e) {
-            actual.onError(e);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

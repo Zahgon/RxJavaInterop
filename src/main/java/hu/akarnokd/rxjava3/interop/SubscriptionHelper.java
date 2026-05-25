@@ -13,14 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 import java.util.Objects;
 import java.util.concurrent.atomic.*;
-
 import org.reactivestreams.Subscription;
-
 import io.reactivex.rxjava3.exceptions.ProtocolViolationException;
 import io.reactivex.rxjava3.plugins.RxJavaPlugins;
 
@@ -28,21 +25,21 @@ import io.reactivex.rxjava3.plugins.RxJavaPlugins;
  * Utility methods to validate Subscriptions in the various onSubscribe calls.
  */
 enum SubscriptionHelper implements Subscription {
+
     /**
      * Represents a cancelled Subscription.
      * <p>Don't leak this instance!
      */
-    CANCELLED
-    ;
+    CANCELLED;
 
     @Override
     public void request(long n) {
-        // deliberately ignored
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void cancel() {
-        // deliberately ignored
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,16 +50,7 @@ enum SubscriptionHelper implements Subscription {
      * @return true if the validation succeeded
      */
     public static boolean validate(Subscription current, Subscription next) {
-        if (next == null) {
-            RxJavaPlugins.onError(new NullPointerException("next is null"));
-            return false;
-        }
-        if (current != null) {
-            next.cancel();
-            reportSubscriptionSet();
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +58,7 @@ enum SubscriptionHelper implements Subscription {
      * which is an indication of a onSubscribe management bug.
      */
     public static void reportSubscriptionSet() {
-        RxJavaPlugins.onError(new ProtocolViolationException("Subscription already set!"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,13 +67,8 @@ enum SubscriptionHelper implements Subscription {
      * @return false if n is non-positive.
      */
     public static boolean validate(long n) {
-        if (n <= 0) {
-            RxJavaPlugins.onError(new IllegalArgumentException("n > 0 required but it was " + n));
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Atomically sets the subscription on the field if it is still null.
@@ -96,15 +79,7 @@ enum SubscriptionHelper implements Subscription {
      * @return true if the operation succeeded, false if the target field was not null.
      */
     public static boolean setOnce(AtomicReference<Subscription> field, Subscription s) {
-        Objects.requireNonNull(s, "s is null");
-        if (!field.compareAndSet(null, s)) {
-            s.cancel();
-            if (field.get() != CANCELLED) {
-                reportSubscriptionSet();
-            }
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,17 +91,7 @@ enum SubscriptionHelper implements Subscription {
      * further one-time actions).
      */
     public static boolean cancel(AtomicReference<Subscription> field) {
-        Subscription current = field.get();
-        if (current != CANCELLED) {
-            current = field.getAndSet(CANCELLED);
-            if (current != CANCELLED) {
-                if (current != null) {
-                    current.cancel();
-                }
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,16 +102,8 @@ enum SubscriptionHelper implements Subscription {
      * @param s the new Subscription, not null (verified)
      * @return true if the Subscription was set the first time
      */
-    public static boolean deferredSetOnce(AtomicReference<Subscription> field, AtomicLong requested,
-            Subscription s) {
-        if (SubscriptionHelper.setOnce(field, s)) {
-            long r = requested.getAndSet(0L);
-            if (r != 0L) {
-                s.request(r);
-            }
-            return true;
-        }
-        return false;
+    public static boolean deferredSetOnce(AtomicReference<Subscription> field, AtomicLong requested, Subscription s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,22 +114,7 @@ enum SubscriptionHelper implements Subscription {
      * @param n the request amount, positive (verified)
      */
     public static void deferredRequest(AtomicReference<Subscription> field, AtomicLong requested, long n) {
-        Subscription s = field.get();
-        if (s != null) {
-            s.request(n);
-        } else {
-            if (SubscriptionHelper.validate(n)) {
-                BackpressureHelper.add(requested, n);
-
-                s = field.get();
-                if (s != null) {
-                    long r = requested.getAndSet(0L);
-                    if (r != 0L) {
-                        s.request(r);
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,10 +130,6 @@ enum SubscriptionHelper implements Subscription {
      * @since 2.1.11
      */
     public static boolean setOnce(AtomicReference<Subscription> field, Subscription s, long request) {
-        if (setOnce(field, s)) {
-            s.request(request);
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

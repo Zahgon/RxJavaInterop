@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 import io.reactivex.rxjava3.disposables.Disposable;
@@ -34,11 +33,11 @@ final class DisposableV3ToSubscriptionV1 implements Subscription {
 
     @Override
     public void unsubscribe() {
-        disposable.dispose();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isUnsubscribed() {
-        return disposable.isDisposed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

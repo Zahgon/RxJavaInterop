@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 /**
@@ -26,6 +25,7 @@ final class SubjectV1ToSubjectV3<T> extends io.reactivex.rxjava3.subjects.Subjec
     final rx.subjects.Subject<T, T> source;
 
     volatile boolean terminated;
+
     Throwable error;
 
     SubjectV1ToSubjectV3(rx.subjects.Subject<T, T> source) {
@@ -34,70 +34,46 @@ final class SubjectV1ToSubjectV3<T> extends io.reactivex.rxjava3.subjects.Subjec
 
     @Override
     public void onSubscribe(io.reactivex.rxjava3.disposables.Disposable d) {
-        if (terminated) {
-            d.dispose();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onNext(T t) {
-        if (!terminated) {
-            if (t == null) {
-                onError(new NullPointerException());
-            } else {
-                source.onNext(t);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Throwable e) {
-        if (!terminated) {
-            if (e == null) {
-                e = new NullPointerException("Throwable was null");
-            }
-            error = e;
-            terminated = true;
-            source.onError(e);
-        } else {
-            io.reactivex.rxjava3.plugins.RxJavaPlugins.onError(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onComplete() {
-        if (!terminated) {
-            terminated = true;
-            source.onCompleted();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void subscribeActual(io.reactivex.rxjava3.core.Observer<? super T> observer) {
-        hu.akarnokd.rxjava3.interop.ObservableV1ToObservableV3.ObservableSubscriber<T> parent =
-                new hu.akarnokd.rxjava3.interop.ObservableV1ToObservableV3.ObservableSubscriber<>(observer);
-        observer.onSubscribe(parent);
-
-        source.unsafeSubscribe(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasObservers() {
-        return source.hasObservers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasComplete() {
-        return terminated && error == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasThrowable() {
-        return terminated && error != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Throwable getThrowable() {
-        return terminated ? error : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

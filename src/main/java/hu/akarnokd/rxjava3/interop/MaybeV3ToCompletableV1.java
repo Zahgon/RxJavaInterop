@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 import java.util.concurrent.atomic.AtomicReference;
@@ -33,14 +32,10 @@ final class MaybeV3ToCompletableV1<T> implements rx.Completable.OnSubscribe {
 
     @Override
     public void call(rx.CompletableSubscriber t) {
-        MaybeV3Observer<T> parent = new MaybeV3Observer<>(t);
-        t.onSubscribe(parent);
-        source.subscribe(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static final class MaybeV3Observer<T>
-    extends AtomicReference<io.reactivex.rxjava3.disposables.Disposable>
-    implements io.reactivex.rxjava3.core.MaybeObserver<T>, rx.Subscription {
+    static final class MaybeV3Observer<T> extends AtomicReference<io.reactivex.rxjava3.disposables.Disposable> implements io.reactivex.rxjava3.core.MaybeObserver<T>, rx.Subscription {
 
         private static final long serialVersionUID = 5045507662443540605L;
 
@@ -52,32 +47,32 @@ final class MaybeV3ToCompletableV1<T> implements rx.Completable.OnSubscribe {
 
         @Override
         public void unsubscribe() {
-            DisposableHelper.dispose(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isUnsubscribed() {
-            return DisposableHelper.isDisposed(get());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onSubscribe(io.reactivex.rxjava3.disposables.Disposable d) {
-            DisposableHelper.setOnce(this, d);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onSuccess(T value) {
-            actual.onCompleted();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable e) {
-            actual.onError(e);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onComplete() {
-            actual.onCompleted();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

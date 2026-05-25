@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 import java.util.concurrent.atomic.*;
@@ -26,8 +25,7 @@ import java.util.concurrent.atomic.*;
 final class SubjectV3ToSubjectV1<T> extends rx.subjects.Subject<T, T> {
 
     static <T> rx.subjects.Subject<T, T> createWith(io.reactivex.rxjava3.subjects.Subject<T> subject) {
-        State<T> state = new State<>(subject);
-        return new SubjectV3ToSubjectV1<>(state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final State<T> state;
@@ -39,26 +37,25 @@ final class SubjectV3ToSubjectV1<T> extends rx.subjects.Subject<T, T> {
 
     @Override
     public void onNext(T t) {
-        state.onNext(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Throwable e) {
-        state.onError(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted() {
-        state.onCompleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasObservers() {
-        return state.hasObservers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static final class State<T>
-    implements rx.Observable.OnSubscribe<T> {
+    static final class State<T> implements rx.Observable.OnSubscribe<T> {
 
         final io.reactivex.rxjava3.subjects.Subject<T> subject;
 
@@ -68,34 +65,27 @@ final class SubjectV3ToSubjectV1<T> extends rx.subjects.Subject<T, T> {
 
         @Override
         public void call(rx.Subscriber<? super T> t) {
-            SourceObserver<T> parent = new SourceObserver<>(t);
-
-            t.add(parent);
-            t.setProducer(parent);
-
-            subject.subscribe(parent);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void onNext(T t) {
-            subject.onNext(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void onError(Throwable e) {
-            subject.onError(e);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void onCompleted() {
-            subject.onComplete();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         boolean hasObservers() {
-            return subject.hasObservers();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    static final class SourceObserver<T>
-    extends AtomicReference<io.reactivex.rxjava3.disposables.Disposable>
-    implements io.reactivex.rxjava3.core.Observer<T>, rx.Subscription, rx.Producer {
+    static final class SourceObserver<T> extends AtomicReference<io.reactivex.rxjava3.disposables.Disposable> implements io.reactivex.rxjava3.core.Observer<T>, rx.Subscription, rx.Producer {
 
         private static final long serialVersionUID = -6567012932544037069L;
 
@@ -110,47 +100,37 @@ final class SubjectV3ToSubjectV1<T> extends rx.subjects.Subject<T, T> {
 
         @Override
         public void request(long n) {
-            if (n > 0L) {
-                BackpressureHelper.add(requested, n);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void unsubscribe() {
-            DisposableHelper.dispose(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isUnsubscribed() {
-            return DisposableHelper.isDisposed(get());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onSubscribe(io.reactivex.rxjava3.disposables.Disposable d) {
-            DisposableHelper.setOnce(this, d);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onNext(T t) {
-            if (requested.get() != 0) {
-                actual.onNext(t);
-                BackpressureHelper.produced(requested, 1);
-            } else {
-                unsubscribe();
-                actual.onError(new rx.exceptions.MissingBackpressureException());
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable t) {
-            lazySet(DisposableHelper.DISPOSED);
-            actual.onError(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onComplete() {
-            lazySet(DisposableHelper.DISPOSED);
-            actual.onCompleted();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

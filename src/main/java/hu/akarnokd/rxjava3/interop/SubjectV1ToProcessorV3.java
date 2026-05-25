@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 /**
@@ -26,6 +25,7 @@ final class SubjectV1ToProcessorV3<T> extends io.reactivex.rxjava3.processors.Fl
     final rx.subjects.Subject<T, T> source;
 
     volatile boolean terminated;
+
     Throwable error;
 
     SubjectV1ToProcessorV3(rx.subjects.Subject<T, T> source) {
@@ -34,74 +34,46 @@ final class SubjectV1ToProcessorV3<T> extends io.reactivex.rxjava3.processors.Fl
 
     @Override
     public void onSubscribe(org.reactivestreams.Subscription s) {
-        if (terminated) {
-            s.cancel();
-        } else {
-            s.request(Long.MAX_VALUE);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onNext(T t) {
-        if (!terminated) {
-            if (t == null) {
-                onError(new NullPointerException());
-            } else {
-                source.onNext(t);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Throwable e) {
-        if (!terminated) {
-            if (e == null) {
-                e = new NullPointerException("Throwable was null");
-            }
-            error = e;
-            terminated = true;
-            source.onError(e);
-        } else {
-            io.reactivex.rxjava3.plugins.RxJavaPlugins.onError(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onComplete() {
-        if (!terminated) {
-            terminated = true;
-            source.onCompleted();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void subscribeActual(org.reactivestreams.Subscriber<? super T> s) {
-        hu.akarnokd.rxjava3.interop.ObservableV1ToFlowableV3.ObservableSubscriber<T> parent =
-                new hu.akarnokd.rxjava3.interop.ObservableV1ToFlowableV3.ObservableSubscriber<>(s);
-        hu.akarnokd.rxjava3.interop.ObservableV1ToFlowableV3.ObservableSubscriberSubscription parentSubscription =
-                new hu.akarnokd.rxjava3.interop.ObservableV1ToFlowableV3.ObservableSubscriberSubscription(parent);
-        s.onSubscribe(parentSubscription);
-
-        source.unsafeSubscribe(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasSubscribers() {
-        return source.hasObservers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasComplete() {
-        return terminated && error == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasThrowable() {
-        return terminated && error != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Throwable getThrowable() {
-        return terminated ? error : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

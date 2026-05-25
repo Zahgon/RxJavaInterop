@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package hu.akarnokd.rxjava3.interop;
 
 import java.util.concurrent.TimeUnit;
@@ -33,26 +32,22 @@ final class SchedulerV1ToSchedulerV3 extends io.reactivex.rxjava3.core.Scheduler
 
     @Override
     public long now(TimeUnit unit) {
-        return unit.convert(source.now(), TimeUnit.MILLISECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() {
-        if (source instanceof rx.internal.schedulers.SchedulerLifecycle) {
-            ((rx.internal.schedulers.SchedulerLifecycle)source).start();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void shutdown() {
-        if (source instanceof rx.internal.schedulers.SchedulerLifecycle) {
-            ((rx.internal.schedulers.SchedulerLifecycle)source).shutdown();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Worker createWorker() {
-        return new WorkerV1ToWorkerV3(source.createWorker());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static final class WorkerV1ToWorkerV3 extends io.reactivex.rxjava3.core.Scheduler.Worker {
@@ -65,35 +60,32 @@ final class SchedulerV1ToSchedulerV3 extends io.reactivex.rxjava3.core.Scheduler
 
         @Override
         public io.reactivex.rxjava3.disposables.Disposable schedule(Runnable action) {
-            final RunnableToV1Action0 runnable = new RunnableToV1Action0(action);
-            return RxJavaInterop.toV3Disposable(v1Worker.schedule(runnable));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public io.reactivex.rxjava3.disposables.Disposable schedule(Runnable action, long delayTime, TimeUnit unit) {
-            final RunnableToV1Action0 runnable = new RunnableToV1Action0(action);
-            return RxJavaInterop.toV3Disposable(v1Worker.schedule(runnable, delayTime, unit));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public io.reactivex.rxjava3.disposables.Disposable schedulePeriodically(Runnable action, long initialDelay, long period, TimeUnit unit) {
-            final RunnableToV1Action0 runnable = new RunnableToV1Action0(action);
-            return RxJavaInterop.toV3Disposable(v1Worker.schedulePeriodically(runnable, initialDelay, period, unit));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public long now(TimeUnit unit) {
-            return unit.convert(v1Worker.now(), TimeUnit.MILLISECONDS);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void dispose() {
-            v1Worker.unsubscribe();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isDisposed() {
-            return v1Worker.isUnsubscribed();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -108,7 +100,7 @@ final class SchedulerV1ToSchedulerV3 extends io.reactivex.rxjava3.core.Scheduler
 
         @Override
         public void call() {
-            source.run();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

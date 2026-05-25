@@ -32,17 +32,10 @@ final class FlowableV3ToObservableV1<T> implements rx.Observable.OnSubscribe<T> 
 
     @Override
     public void call(rx.Subscriber<? super T> t) {
-        SourceSubscriber<T> parent = new SourceSubscriber<>(t);
-
-        t.add(parent);
-        t.setProducer(parent);
-
-        source.subscribe(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static final class SourceSubscriber<T>
-    extends AtomicReference<org.reactivestreams.Subscription>
-    implements io.reactivex.rxjava3.core.FlowableSubscriber<T>, rx.Subscription, rx.Producer {
+    static final class SourceSubscriber<T> extends AtomicReference<org.reactivestreams.Subscription> implements io.reactivex.rxjava3.core.FlowableSubscriber<T>, rx.Subscription, rx.Producer {
 
         private static final long serialVersionUID = -6567012932544037069L;
 
@@ -57,39 +50,37 @@ final class FlowableV3ToObservableV1<T> implements rx.Observable.OnSubscribe<T> 
 
         @Override
         public void request(long n) {
-            if (n != 0L) {
-                SubscriptionHelper.deferredRequest(this, requested, n);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void unsubscribe() {
-            SubscriptionHelper.cancel(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isUnsubscribed() {
-            return SubscriptionHelper.CANCELLED == get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onSubscribe(org.reactivestreams.Subscription s) {
-            SubscriptionHelper.deferredSetOnce(this, requested, s);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onNext(T t) {
-            actual.onNext(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable t) {
-            actual.onError(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onComplete() {
-            actual.onCompleted();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
